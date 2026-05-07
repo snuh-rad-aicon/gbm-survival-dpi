@@ -43,12 +43,10 @@ def main_worker(gpu, args):
         # return
     
     if args.mode == 'finetune':
-        if args.model_name in ["ViT3D", "MMViT3D", "MMEViT3D", "CondMMEViT3D"]:
-            args.trainer_name = f'ViTTrainer'
-        elif args.model_name in ["MMImgViT3D"]:
-            args.trainer_name = f'ImgViTTrainer'
-        elif args.model_name in ["CnptMMViT3D", "CnptMMEViT3D", "CnptMMGViT3D", "CondCnptMMEViT3D"]:
-            args.trainer_name = f'ViTConceptTrainer'
+        if args.model_name == "ViT3D":
+            args.trainer_name = 'ViTTrainer'
+        elif args.model_name == "CNN3D":
+            args.trainer_name = 'CNNTrainer'
         else:
             raise ValueError(f"Model name {args.model_name} is not defined")
         

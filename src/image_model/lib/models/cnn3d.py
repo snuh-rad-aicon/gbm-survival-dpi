@@ -1,19 +1,15 @@
-from matplotlib.pyplot import grid
-from requests import patch
+import time
+
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch import Tensor
 
-import numpy as np
-
 from timm.models.layers.helpers import to_3tuple
-from lib.networks.patch_embed_layers import PatchEmbed3D, build_3d_sincos_position_embedding
-from lib import networks
 
-# import sys
-# sys.path.append('..')
-import time
+from lib import networks
+from lib.networks.patch_embed_layers import PatchEmbed3D, build_3d_sincos_position_embedding
 
 
 class CNN3D(nn.Module):
