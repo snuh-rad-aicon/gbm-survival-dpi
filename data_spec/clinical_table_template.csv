@@ -1,0 +1,2 @@
+subject_id,visit_id,who_grade,group,idh,mgmt,eor,kps,age,gender,time,event,ViT3D_scratch,CNN3D_scratch
+subject0001,visit0001,3,1,0,1,2,4,61,0,14.5,1,4.21,2.03

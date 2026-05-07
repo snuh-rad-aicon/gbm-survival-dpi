@@ -1,0 +1,83 @@
+# architecture
+# enc_arch: ViTBackbone
+# dec_arch: MLP_decoder
+mode: finetune
+
+# model training
+model_training: finetune
+model_name: 
+CAM_mode: GradCAM
+
+# wandb
+proj_name: public_survival_dpi
+
+# dataset
+dataroot: ./data_root
+metadata_root: ./metadata_root
+project_subdir: project/study_release
+center: SITE_A
+input_mode: image
+
+# data
+num_classes: 1
+
+# trainer
+trainer_name: ViTTrainer
+batch_size: 48
+vis_batch_size: 256
+start_epoch: 0
+warmup_epochs: 10
+epochs: 1000
+workers: 8
+pretrain: 
+resume:
+
+# drop
+drop_path: 0.0
+
+# mixup
+
+# model
+patchembed: 'PatchEmbed3D'
+pos_embed_type: 'sincos'
+mask_ratio: 0.125
+# Network input shape after the data pipeline.
+# Paper Methods report a 192x224x48 zero-padded volume; the data transforms
+# (med_transforms.py, ResizeWithPadOrCropd) center-crop or pad inputs to this
+# shape before the model.
+input_size: [160, 192, 40]
+patch_size: [16, 16, 8]
+in_chans: 4
+
+# optimizer
+type: adamw
+lr: 6e-6
+beta1: 0.9
+beta2: 0.999
+weight_decay: 0.005
+layer_decay: 0.75
+
+# eval
+eval_metric: c_index
+eval_freq: 1
+
+# logging
+vis_freq: 100
+save_freq: 100
+print_freq: 1
+
+# distributed processing
+gpu:
+dist_url: 'tcp://localhost:10011'
+world_size: 1
+multiprocessing_distributed: true
+dist_backend: nccl
+distributed:
+rank: 0
+ngpus_per_node:
+
+# randomness
+seed: 666
+
+# debugging
+debug: false

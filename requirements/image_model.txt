@@ -1,0 +1,15 @@
+matplotlib
+monai
+nibabel
+numpy
+omegaconf
+packaging
+pandas
+pot
+scikit-learn
+timm
+torch
+torchsurv
+torchvision
+tqdm
+wandb
